@@ -1,0 +1,6 @@
+{
+  "name": "PROCTORED – Online Assessment & CV Proctoring Platform",
+  "description": "Integrated online MCQ assessment portal and Computer Vision proctoring platform with pre-assessment consent, live webcam proctoring, and proctor insights dashboard.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

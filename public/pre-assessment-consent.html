@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Before You Begin Your Assessment | PROCTORED</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    input[type="checkbox"]:focus-visible {
+      outline: 2px solid #4f46e5;
+      outline-offset: 2px;
+    }
+    .video-mirror {
+      transform: scaleX(-1);
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen py-8 px-4 sm:px-6 lg:px-8">
+
+  <!-- MAIN CONTAINER -->
+  <main class="max-w-4xl mx-auto bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+    
+    <!-- HEADER -->
+    <header class="border-b border-slate-200 px-6 sm:px-10 py-8 bg-slate-900 text-white">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-indigo-600 flex items-center justify-center font-bold text-lg text-white shadow-sm">
+            P
+          </div>
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wider text-indigo-400">PROCTORED Assessment Platform</span>
+            <h1 class="text-2xl font-bold tracking-tight text-white mt-0.5">Before You Begin Your Assessment</h1>
+          </div>
+        </div>
+        <div class="text-right text-xs text-slate-400">
+          <p class="font-medium text-slate-200">Consent Policy Version: <span id="lbl-consent-version" class="font-mono text-indigo-300">1.5</span></p>
+          <p>Session ID: <span id="lbl-session-id" class="font-mono text-slate-300">Assigned by Host Portal</span></p>
+        </div>
+      </div>
+
+      <!-- INTAKE CONTEXT STRIP -->
+      <div class="mt-6 pt-4 border-t border-slate-800 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+        <div>
+          <span class="text-slate-400 block">Intern / Candidate Name:</span>
+          <span id="field-intern-name" class="font-semibold text-slate-200">Not Available (Host Provided)</span>
+        </div>
+        <div>
+          <span class="text-slate-400 block">Intern Identifier:</span>
+          <span id="field-intern-id" class="font-semibold text-slate-200">Not Available (Host Provided)</span>
+        </div>
+        <div>
+          <span class="text-slate-400 block">Assessment Target:</span>
+          <span id="field-assessment-type" class="font-semibold text-indigo-300">Gate 1</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="px-6 sm:px-10 py-8 space-y-6">
+
+      <!-- 1. ASSESSMENT MONITORING NOTICE CARD -->
+      <section aria-labelledby="heading-monitoring">
+        <div class="bg-white border border-slate-200 rounded-xl p-6 shadow-sm space-y-4">
+          <div class="flex items-center gap-2.5 border-b border-slate-100 pb-3">
+            <div class="w-8 h-8 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+            </div>
+            <h2 id="heading-monitoring" class="text-sm font-bold text-slate-900 uppercase tracking-wide">
+              Assessment Monitoring Instructions 
+            </h2>
+          </div>
+          
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-100 text-xs text-slate-700 space-y-2.5 leading-relaxed">
+            <p class="font-medium text-slate-900">
+              Kindly read the following instructions before proceeding with your assessment:
+            </p>
+            <ul class="space-y-2 list-disc list-inside text-slate-700">
+              <li>Please allow camera access and keep your face clearly visible throughout the assessment.</li>
+              <li>Please use the link below to enable screen sharing and keep your entire screen visible throughout the assessment.</li>
+              <li>Please take your assessment in a quiet, well-lit environment with minimal distractions.</li>
+              
+              <li>Close all other browser tabs, windows, and  applications before proceeding. Do not open other applications during the assessment </li>
+              <li>Your webcam may be used to verify your presence and flag activities that may require review. Your screen may also be captured for monitoring purposes.</li>
+              
+              <li>Please keep your mobile phone and all other unauthorized electronic devices away from your assessment area, and ensure your desk is clean and free of prohibited materials.</li>
+            </ul>
+            <div class="pt-2">
+              <!-- ACKNOWLEDGMENT 1 -->
+              <label class="flex items-start gap-3 p-3.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 cursor-pointer transition select-none">
+                <input type="checkbox" id="chk-monitoring" class="mt-0.5 w-4 h-4 rounded text-indigo-600 border-slate-300 focus:ring-indigo-500 cursor-pointer shrink-0" onchange="evaluateLaunchConditions()">
+                <span class="text-xs text-slate-700 leading-snug">
+                  I acknowledge that I have read and understood the assessment monitoring instructions and consent to webcam and screen monitoring as described above.
+                </span>
+              </label>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. PRIVACY & DATA USE CARD -->
+      <section aria-labelledby="heading-privacy">
+        <div class="bg-white border border-slate-200 rounded-xl p-6 shadow-sm space-y-4">
+          <div class="flex items-center gap-2.5 border-b border-slate-100 pb-3">
+            <div class="w-8 h-8 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+            </div>
+            <h2 id="heading-privacy" class="text-sm font-bold text-slate-900 uppercase tracking-wide">
+              Privacy & Data Use
+            </h2>
+          </div>
+          
+          
+
+<div class="p-4 rounded-xl bg-slate-50 border border-slate-100 text-xs text-slate-700 leading-relaxed space-y-3">
+  <ul class="space-y-2 list-disc list-inside">
+    <li>Your personal information and assessment data will be handled responsibly in accordance with applicable privacy laws and institutional data protection guidelines.</li>
+    <li>Your webcam and screen will be monitored ethically for legitimate assessment-related purposes, and your information will be kept secure and accessed only by authorized personnel.</li>
+    <li>To know more about privacy, please contact <span id="privacy-contact-name" class="font-medium text-slate-900">Assessment Administration</span> or review our <button type="button" id="privacy-policy-link" onclick="togglePrivacyNote()" class="text-indigo-600 hover:underline font-medium">Privacy &amp; Proctoring Policy</button>.</li>
+  </ul>
+  <div id="privacy-policy-note" class="hidden p-3 rounded-lg bg-indigo-50 border border-indigo-200 text-indigo-900 text-[11px] leading-relaxed">
+    Proctoring frames and incident snapshots are stored solely for academic integrity evaluation under your current session ID and reviewed exclusively by authorized proctors.
+  </div>
+  <!-- ACKNOWLEDGMENT 2 -->
+  <label class="flex items-start gap-3 p-3.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 cursor-pointer transition select-none">
+    <input type="checkbox" id="chk-rules-privacy" class="mt-0.5 w-4 h-4 rounded text-indigo-600 border-slate-300 focus:ring-indigo-500 cursor-pointer shrink-0" onchange="evaluateLaunchConditions()">
+    <span class="text-xs text-slate-700 leading-snug">
+      I confirm that I have read the assessment rules and privacy information and agree to follow the instructions throughout the assessment.
+    </span>
+  </label>
+</div>
+</div>
+      </section>
+
+      <!-- 3. ASSESSMENT READINESS CHECK PANEL (WEBCAM, SCREEN, BROWSER) -->
+      <section aria-labelledby="heading-readiness" class="space-y-4">
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-5 text-xs space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
+            <div>
+              <h3 id="heading-readiness" class="font-bold text-slate-900 uppercase tracking-wide flex items-center gap-1.5 text-xs">
+                <svg class="w-4 h-4 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                Assessment Readiness Check
+              </h3>
+              <p class="text-[11px] text-slate-500 mt-0.5">Let's verify that your browser and required devices are ready before you begin.</p>
+            </div>
+            <span id="readiness-progress-badge" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-200 text-slate-700 font-mono">
+              0 of 3 required checks passed
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            
+            <!-- CHECK 1: BROWSER COMPATIBILITY -->
+            <div class="bg-white p-4 rounded-xl border border-slate-200 space-y-2.5 shadow-sm flex flex-col justify-between md:col-span-2">
+              <div>
+                <div class="flex items-center justify-between">
+                  <h4 class="font-bold text-slate-900 text-xs flex items-center gap-1.5">
+                    <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"/></svg>
+                    Browser Compatibility
+                  </h4>
+                  <span id="status-browser-badge" class="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-100 text-amber-800">
+                    Checking...
+                  </span>
+                </div>
+                <p class="text-slate-500 text-[11px] mt-1 leading-relaxed">
+                  Checking your browser and devices before you begin…
+                </p>
+
+                <!-- Granular Capability Itemized List -->
+                <div class="mt-2.5 grid grid-cols-1 sm:grid-cols-3 gap-2 border-t border-slate-100 pt-2 text-[11px]">
+                  <div class="flex items-center justify-between bg-slate-50 p-2 rounded border border-slate-100">
+                    <span class="text-slate-600">Secure Context:</span>
+                    <span id="chk-cap-secure" class="font-mono font-bold text-slate-400">...</span>
+                  </div>
+                  <div class="flex items-center justify-between bg-slate-50 p-2 rounded border border-slate-100">
+                    <span class="text-slate-600">Camera API:</span>
+                    <span id="chk-cap-camera" class="font-mono font-bold text-slate-400">...</span>
+                  </div>
+                  <div class="flex items-center justify-between bg-slate-50 p-2 rounded border border-slate-100">
+                    <span class="text-slate-600">Screen Sharing API:</span>
+                    <span id="chk-cap-screen" class="font-mono font-bold text-slate-400">...</span>
+                  </div>
+                </div>
+              </div>
+
+              <div id="msg-browser-alert" class="text-[10px] p-2 rounded bg-slate-50 text-slate-600 border border-slate-200 hidden mt-2"></div>
+            </div>
+
+            <!-- CHECK 2: WEBCAM HARDWARE & LIVE PREVIEW (REQUIRED) -->
+            <div class="bg-white p-4 rounded-xl border border-slate-200 space-y-3 shadow-sm md:col-span-2">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h4 class="font-bold text-slate-900 text-xs flex items-center gap-1.5">
+                    <svg class="w-4 h-4 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                    Webcam Video Stream (Required)
+                  </h4>
+                  <p class="text-slate-500 text-[11px] mt-0.5">
+                    Click "Test Webcam" to request camera access. 
+                  </p>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span id="status-cam-badge" class="px-2.5 py-1 rounded text-xs font-bold bg-amber-100 text-amber-800">
+                    Action Required
+                  </span>
+                </div>
+              </div>
+
+              <!-- PREVIEW CONTAINER -->
+              <div class="relative bg-slate-900 rounded-xl overflow-hidden aspect-video sm:max-h-72 flex items-center justify-center border border-slate-800">
+                <video id="video-webcam-preview" autoplay playsinline muted class="w-full h-full object-cover video-mirror hidden"></video>
+                
+                <div id="placeholder-webcam" class="text-center p-6 space-y-2 text-slate-400">
+                  <svg class="w-10 h-10 mx-auto text-slate-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                  <p class="text-xs font-medium text-slate-300">Camera preview is currently inactive</p>
+                  <p class="text-[11px] text-slate-500 max-w-sm mx-auto">Click "Test Webcam" below to grant temporary browser camera permissions and verify that your face and workspace are visible.</p>
+                </div>
+
+                <div id="badge-stream-live" class="absolute top-3 left-3 bg-black/70 backdrop-blur-md px-2.5 py-1 rounded-full text-[10px] text-white font-medium flex items-center gap-1.5 hidden border border-white/10">
+                  <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span> Live Stream Active
+                </div>
+              </div>
+
+              <div id="msg-cam-error" class="p-3 bg-rose-50 border border-rose-200 text-rose-800 rounded-lg text-xs hidden leading-relaxed"></div>
+
+              <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+                <div class="flex gap-2">
+                  <button type="button" id="btn-test-cam" onclick="startWebcamTest()" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-lg text-xs transition shadow-sm flex items-center gap-1.5">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    Test Webcam
+                  </button>
+                  <button type="button" id="btn-stop-cam" onclick="stopWebcamTest()" class="px-4 py-2 border border-slate-300 hover:bg-slate-100 text-slate-700 font-semibold rounded-lg text-xs transition hidden">
+                    Stop Camera Test
+                  </button>
+                </div>
+                <span class="text-[11px] text-slate-500 italic">
+                  Note: Camera test is stopped automatically when the actual assessment launches.
+                </span>
+              </div>
+            </div>
+
+            <!-- CHECK 3: FULL-SCREEN SHARING READINESS (REQUIRED) -->
+            <div class="bg-white p-4 rounded-xl border border-slate-200 space-y-3 shadow-sm md:col-span-2">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h4 class="font-bold text-slate-900 text-xs flex items-center gap-1.5">
+                    <svg class="w-4 h-4 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                    Full-Screen Sharing Readiness (Required)
+                  </h4>
+                  <p class="text-slate-500 text-[11px] mt-0.5">
+                    Before beginning your assessment, verify that you can share your entire screen when requested by the assessment system.
+                  </p>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span id="status-screen-badge" class="px-2.5 py-1 rounded text-xs font-bold bg-slate-100 text-slate-600">
+                    Not Tested
+                  </span>
+                </div>
+              </div>
+
+              <!-- PREVIEW CONTAINER -->
+              <div class="relative bg-slate-900 rounded-xl overflow-hidden aspect-video sm:max-h-72 flex items-center justify-center border border-slate-800">
+                <video id="video-screen-preview" autoplay playsinline muted class="w-full h-full object-contain hidden"></video>
+
+                <div id="placeholder-screen" class="text-center p-6 space-y-2 text-slate-400">
+                  <svg class="w-10 h-10 mx-auto text-slate-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                  <p class="text-xs font-medium text-slate-300">Screen sharing test is inactive</p>
+                  <p class="text-[11px] text-slate-500 max-w-sm mx-auto">
+                    When the browser prompts you to choose what to share, select your <strong>entire screen or full display</strong>, not just a browser tab or application window.
+                  </p>
+                </div>
+
+                <div id="badge-screen-live" class="absolute top-3 left-3 bg-black/70 backdrop-blur-md px-2.5 py-1 rounded-full text-[10px] text-white font-medium flex items-center gap-1.5 hidden border border-white/10">
+                  <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span> Screen Capture Active
+                </div>
+              </div>
+
+              <!-- SURFACE CONFIRMATION ALERT -->
+              <div id="box-screen-surface-confirm" class="p-3 bg-amber-50 border border-amber-200 text-amber-900 rounded-lg text-xs hidden flex items-start gap-2">
+                <svg class="w-4 h-4 text-amber-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                <div class="space-y-1">
+                  <p id="lbl-surface-status" class="font-bold">Screen Sharing Active &mdash; Please Confirm Full Screen</p>
+                  <p id="lbl-surface-desc" class="text-[11px] text-amber-800">
+                    Browsers do not always expose the exact capture surface type to web scripts. Please verify in the preview above that your whole screen is being shared.
+                  </p>
+                  <label class="flex items-center gap-2 pt-1 font-semibold cursor-pointer">
+                    <input type="checkbox" id="chk-confirm-fullscreen" onchange="handleSurfaceManualConfirmation()" class="w-4 h-4 rounded text-indigo-600 border-slate-300 focus:ring-indigo-500 cursor-pointer">
+                    <span>I confirm I selected my Entire Screen / Full Display.</span>
+                  </label>
+                </div>
+              </div>
+
+              <div id="msg-screen-error" class="p-3 bg-rose-50 border border-rose-200 text-rose-800 rounded-lg text-xs hidden leading-relaxed"></div>
+
+              <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+                <div class="flex gap-2">
+                  <button type="button" id="btn-test-screen" onclick="startScreenShareTest()" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-white font-semibold rounded-lg text-xs transition shadow-sm flex items-center gap-1.5">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5M7.188 2.239l.777 2.897M5.136 7.965l-2.898-.777M13.95 4.05l-2.122 2.122m-5.657 5.656l-2.12 2.122"/></svg>
+                    Test Full-Screen Sharing
+                  </button>
+                  <button type="button" id="btn-stop-screen" onclick="stopScreenShareTest()" class="px-4 py-2 border border-slate-300 hover:bg-slate-100 text-slate-700 font-semibold rounded-lg text-xs transition hidden">
+                    Stop Screen Sharing Test
+                  </button>
+                </div>
+                <span class="text-[11px] text-slate-500 italic">
+                  Note: Screen sharing preview is local and not recorded or uploaded during testing.
+                </span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- TECHNICAL ISSUES, ACCOMMODATIONS & SUPPORT NOTE -->
+        <div class="bg-blue-50/70 border border-blue-200 rounded-xl p-4 text-xs text-blue-900 space-y-1.5">
+          <h3 class="font-bold uppercase tracking-wide text-[11px] flex items-center gap-1.5 text-blue-950">
+            <svg class="w-4 h-4 text-blue-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            Technical Issues & Candidate Support
+          </h3>
+          <p class="leading-relaxed">
+            If you encounter camera permission errors, hardware failures, or network disconnections during testing, immediately contact technical support at <span class="font-semibold underline">[SUPPORT_EMAIL_PLACEHOLDER]</span> or via helpline <span class="font-semibold">[SUPPORT_HOTLINE_PLACEHOLDER]</span>. Candidates who require accessibility accommodations should contact the assessment administrator before the assessment begins.
+          </p>
+        </div>
+      </section>
+
+      
+
+          <!-- VALIDATION WARNING BANNER -->
+          <div id="consent-validation-msg" class="text-xs font-semibold text-rose-600 bg-rose-50 border border-rose-200 p-3 rounded-lg hidden"></div>
+
+      <!-- 5. ACTION BUTTONS -->
+      <footer class="pt-6 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <button type="button" onclick="handleCancelExit()" class="w-full sm:w-auto px-5 py-2.5 rounded-xl border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-100 hover:text-slate-900 transition shadow-sm">
+          Cancel / Exit
+        </button>
+
+        <div class="flex items-center gap-3 w-full sm:w-auto">
+          <button type="button" id="btn-start-assessment" disabled onclick="handleStartAssessment()" 
+                  class="w-full sm:w-auto px-8 py-3 rounded-xl text-xs font-bold text-white transition shadow-sm flex items-center justify-center gap-2 bg-slate-300 cursor-not-allowed">
+            <span>Continue &amp; Start Assessment</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+          </button>
+        </div>
+      </footer>
+
+      <!-- INLINE EXIT CONFIRMATION MODAL -->
+      <div id="modal-cancel-confirm" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 hidden">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4 border border-slate-200">
+          <h3 class="text-base font-bold text-slate-900">Exit Assessment Setup?</h3>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            You cannot begin the online assessment without completing device readiness verification and accepting monitoring consent.
+          </p>
+          <div class="flex justify-end gap-2 pt-2">
+            <button type="button" onclick="document.getElementById('modal-cancel-confirm').classList.add('hidden')" class="px-4 py-2 border border-slate-300 text-slate-700 rounded-xl text-xs font-semibold hover:bg-slate-50 transition">
+              Return to Consent
+            </button>
+            <button type="button" onclick="confirmCancelExit()" class="px-4 py-2 bg-rose-600 text-white rounded-xl text-xs font-semibold hover:bg-rose-700 transition">
+              Confirm Exit
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- STANDALONE PROTOTYPE RESULT MODAL / PREVIEW -->
+      <div id="modal-success" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 hidden">
+        <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl space-y-4 border border-slate-200">
+          <div class="w-12 h-12 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto text-xl font-bold">
+            &check;
+          </div>
+          <div class="text-center space-y-1">
+            <h3 class="text-base font-bold text-slate-900">Device Verification & Consent Complete</h3>
+            <p class="text-xs text-slate-500">
+              Technical checks and acknowledgments validated locally. All temporary camera and screen test tracks have been stopped cleanly so host portals can initialize. Payload preview:
+            </p>
+          </div>
+          <div class="bg-slate-900 text-slate-200 rounded-xl p-3.5 text-[11px] font-mono overflow-x-auto max-h-48 border border-slate-800">
+            <pre id="json-consent-preview"></pre>
+          </div>
+          <div class="flex justify-end gap-2 pt-2">
+            <button onclick="closeModalAndReset()" class="px-4 py-2 bg-slate-900 text-white rounded-xl text-xs font-semibold hover:bg-slate-800 transition">
+              Close & Reset
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- CLIENT SCRIPT & VERIFICATION ENGINE -->
+  <script>
+    const CONSENT_CONFIG = {
+      version: "1.5",
+      consentCheckboxes: ["chk-monitoring", "chk-rules-privacy"],
+      targetGate: "Gate 1 / Gate 2"
+    };
+
+    // Live Technical Verification State (3 Required Checks: Browser, Webcam, Screen sharing)
+    const SYSTEM_STATE = {
+      browserReady: false,
+      webcamReady: false,
+      screenReady: false,
+      screenSurfaceType: "unknown",
+      screenUserConfirmed: false,
+      activeVideoStream: null,
+      activeScreenStream: null
+    };
+
+    function getQueryParams() {
+      const params = new URLSearchParams(window.location.search);
+      return {
+        intern_name: params.get("intern_name") || "Not Available (Host Provided)",
+        intern_id: params.get("intern_id") || "Not Available (Host Provided)",
+        assessment_type: params.get("assessment_type") || "Gate 1",
+        session_id: params.get("session_id") || "Assigned by Host Portal"
+      };
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const queryData = getQueryParams();
+      document.getElementById("field-intern-name").innerText = queryData.intern_name;
+      document.getElementById("field-intern-id").innerText = queryData.intern_id;
+      document.getElementById("field-assessment-type").innerText = queryData.assessment_type;
+      document.getElementById("lbl-session-id").innerText = queryData.session_id;
+      document.getElementById("lbl-consent-version").innerText = CONSENT_CONFIG.version;
+
+      CONSENT_CONFIG.consentCheckboxes.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.checked = false;
+      });
+
+      auditBrowserCapabilities();
+      evaluateLaunchConditions();
+    });
+
+    window.addEventListener("beforeunload", () => {
+      stopWebcamTest();
+      stopScreenShareTest();
+    });
+
+    // ====================================================================
+    // 1. BROWSER COMPATIBILITY AUDIT
+    // ====================================================================
+    function auditBrowserCapabilities() {
+      const badge = document.getElementById("status-browser-badge");
+      const alertBox = document.getElementById("msg-browser-alert");
+      const lblSecure = document.getElementById("chk-cap-secure");
+      const lblCam = document.getElementById("chk-cap-camera");
+      const lblScr = document.getElementById("chk-cap-screen");
+
+      const isSecure = !!window.isSecureContext;
+      const hasMediaDevices = !!(navigator.mediaDevices && typeof navigator.mediaDevices.getUserMedia === "function");
+      const hasDisplayMedia = !!(navigator.mediaDevices && typeof navigator.mediaDevices.getDisplayMedia === "function");
+
+      if (isSecure) {
+        lblSecure.className = "font-mono font-bold text-emerald-600";
+        lblSecure.innerText = "Passed";
+      } else {
+        lblSecure.className = "font-mono font-bold text-rose-600";
+        lblSecure.innerText = "Action Required";
+      }
+
+      if (hasMediaDevices) {
+        lblCam.className = "font-mono font-bold text-emerald-600";
+        lblCam.innerText = "Passed";
+      } else {
+        lblCam.className = "font-mono font-bold text-rose-600";
+        lblCam.innerText = "Unsupported";
+      }
+
+      if (hasDisplayMedia) {
+        lblScr.className = "font-mono font-bold text-emerald-600";
+        lblScr.innerText = "Passed";
+      } else {
+        lblScr.className = "font-mono font-bold text-rose-600";
+        lblScr.innerText = "Unsupported";
+      }
+
+      if (!isSecure) {
+        SYSTEM_STATE.browserReady = false;
+        badge.className = "px-2 py-0.5 rounded text-[10px] font-bold bg-rose-100 text-rose-800";
+        badge.innerText = "Action Required";
+        alertBox.className = "text-[10px] p-2 rounded bg-rose-50 text-rose-800 border border-rose-200 mt-2 block";
+        alertBox.innerHTML = "<strong>Insecure Execution Context:</strong> Web browsers strictly restrict camera and screen sharing APIs to HTTPS or localhost. Please access the portal using a secure connection.";
+      } else if (!hasMediaDevices || !hasDisplayMedia) {
+        SYSTEM_STATE.browserReady = false;
+        badge.className = "px-2 py-0.5 rounded text-[10px] font-bold bg-rose-100 text-rose-800";
+        badge.innerText = "Unsupported";
+        alertBox.className = "text-[10px] p-2 rounded bg-rose-50 text-rose-800 border border-rose-200 mt-2 block";
+        alertBox.innerHTML = "<strong>Missing Browser Capabilities:</strong> Your current browser lacks WebRTC device access or screen-sharing interfaces. Please update or switch to Google Chrome, Microsoft Edge, or Mozilla Firefox.";
+      } else {
+        SYSTEM_STATE.browserReady = true;
+        badge.className = "px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-100 text-emerald-800";
+        badge.innerText = "Ready (Supported)";
+        alertBox.classList.add("hidden");
+      }
+
+      updateReadinessProgress();
+      evaluateLaunchConditions();
+    }
+
+    // ====================================================================
+    // 2. WEBCAM VERIFICATION & STREAM CONTROLLER
+    // ====================================================================
+    async function startWebcamTest() {
+      const badge = document.getElementById("status-cam-badge");
+      const errBox = document.getElementById("msg-cam-error");
+      const videoEl = document.getElementById("video-webcam-preview");
+      const placeholder = document.getElementById("placeholder-webcam");
+      const liveBadge = document.getElementById("badge-stream-live");
+      const btnStart = document.getElementById("btn-test-cam");
+      const btnStop = document.getElementById("btn-stop-cam");
+
+      errBox.classList.add("hidden");
+      errBox.innerText = "";
+      badge.className = "px-2.5 py-1 rounded text-xs font-bold bg-amber-100 text-amber-800";
+      badge.innerText = "Connecting...";
+
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({
+          video: { width: { ideal: 640 }, height: { ideal: 480 }, frameRate: { ideal: 30 } }
+        });
+
+        SYSTEM_STATE.activeVideoStream = stream;
+        videoEl.srcObject = stream;
+        videoEl.classList.remove("hidden");
+        placeholder.classList.add("hidden");
+        liveBadge.classList.remove("hidden");
+
+        btnStart.classList.add("hidden");
+        btnStop.classList.remove("hidden");
+
+        videoEl.onloadedmetadata = () => {
+          SYSTEM_STATE.webcamReady = true;
+          badge.className = "px-2.5 py-1 rounded text-xs font-bold bg-emerald-100 text-emerald-800";
+          badge.innerText = "Webcam Working";
+          updateReadinessProgress();
+          evaluateLaunchConditions();
+        };
+
+      } catch (err) {
+        SYSTEM_STATE.webcamReady = false;
+        stopWebcamTest();
+
+        badge.className = "px-2.5 py-1 rounded text-xs font-bold bg-rose-100 text-rose-800";
+        badge.innerText = "Action Required";
+        errBox.classList.remove("hidden");
+
+        if (err.name === "NotAllowedError" || err.name === "PermissionDeniedError") {
+          errBox.innerHTML = "<strong>Camera Access Denied:</strong> Permission was blocked by your browser. Please click the camera icon in your address bar, set Camera to 'Allow', and retry.";
+        } else if (err.name === "NotFoundError" || err.name === "DevicesNotFoundError") {
+          errBox.innerHTML = "<strong>No Camera Detected:</strong> No webcam device was found. Please connect your external webcam or check device manager.";
+        } else if (err.name === "NotReadableError" || err.name === "TrackStartError") {
+          errBox.innerHTML = "<strong>Camera Busy:</strong> Your webcam is in use by another application (Zoom, Teams, etc.). Close other video apps and retry.";
+        } else {
+          errBox.innerHTML = `<strong>Camera Error:</strong> ${err.message || err.name}`;
+        }
+
+        updateReadinessProgress();
+        evaluateLaunchConditions();
+      }
+    }
+
+    function stopWebcamTest() {
+      if (SYSTEM_STATE.activeVideoStream) {
+        SYSTEM_STATE.activeVideoStream.getTracks().forEach(track => track.stop());
+        SYSTEM_STATE.activeVideoStream = null;
+      }
+
+      const videoEl = document.getElementById("video-webcam-preview");
+      const placeholder = document.getElementById("placeholder-webcam");
+      const liveBadge = document.getElementById("badge-stream-live");
+      const btnStart = document.getElementById("btn-test-cam");
+      const btnStop = document.getElementById("btn-stop-cam");
+      const badge = document.getElementById("status-cam-badge");
+
+      if (videoEl) videoEl.srcObject = null;
+      if (videoEl) videoEl.classList.add("hidden");
+      if (placeholder) placeholder.classList.remove("hidden");
+      if (liveBadge) liveBadge.classList.add("hidden");
+
+      if (btnStart) btnStart.classList.remove("hidden");
+      if (btnStop) btnStop.classList.add("hidden");
+
+      SYSTEM_STATE.webcamReady = false;
+      if (badge) {
+        badge.className = "px-2.5 py-1 rounded text-xs font-bold bg-amber-100 text-amber-800";
+        badge.innerText = "Action Required";
+      }
+
+      updateReadinessProgress();
+      evaluateLaunchConditions();
+    }
+
+    // ====================================================================
+    // 3. FULL-SCREEN SHARING READINESS
+    // ====================================================================
+    async function startScreenShareTest() {
+      const badge = document.getElementById("status-screen-badge");
+      const errBox = document.getElementById("msg-screen-error");
+      const videoEl = document.getElementById("video-screen-preview");
+      const placeholder = document.getElementById("placeholder-screen");
+      const liveBadge = document.getElementById("badge-screen-live");
+      const btnStart = document.getElementById("btn-test-screen");
+      const btnStop = document.getElementById("btn-stop-screen");
+      const confirmBox = document.getElementById("box-screen-surface-confirm");
+      const chkConfirm = document.getElementById("chk-confirm-fullscreen");
+
+      errBox.classList.add("hidden");
+      errBox.innerText = "";
+      confirmBox.classList.add("hidden");
+      chkConfirm.checked = false;
+      SYSTEM_STATE.screenUserConfirmed = false;
+
+      badge.className = "px-2.5 py-1 rounded text-xs font-bold bg-amber-100 text-amber-800";
+      badge.innerText = "Selecting Screen...";
+
+      try {
+        const stream = await navigator.mediaDevices.getDisplayMedia({
+          video: { cursor: "always" },
+          audio: false
+        });
+
+        SYSTEM_STATE.activeScreenStream = stream;
+        const videoTrack = stream.getVideoTracks()[0];
+
+        if (!videoTrack) {
+          throw new Error("No video track found in screen-sharing stream.");
+        }
+
+        videoEl.srcObject = stream;
+        videoEl.classList.remove("hidden");
+        placeholder.classList.add("hidden");
+        liveBadge.classList.remove("hidden");
+
+        btnStart.classList.add("hidden");
+        btnStop.classList.remove("hidden");
+
+        videoTrack.addEventListener("ended", () => {
+          stopScreenShareTest();
+        });
+
+        videoEl.onloadedmetadata = () => {
+          const settings = videoTrack.getSettings ? videoTrack.getSettings() : {};
+          const surface = settings.displaySurface;
+          SYSTEM_STATE.screenSurfaceType = surface || "unknown";
+
+          if (surface === "monitor") {
+            SYSTEM_STATE.screenReady = true;
+            badge.className = "px-2.5 py-1 rounded text-xs font-bold bg-emerald-100 text-emerald-800";
+            badge.innerText = "Full Screen Verified";
+            confirmBox.classList.add("hidden");
+          } else {
+            SYSTEM_STATE.screenReady = false;
+            badge.className = "px-2.5 py-1 rounded text-xs font-bold bg-amber-100 text-amber-800";
+            badge.innerText = "Confirm Full Screen";
+            confirmBox.classList.remove("hidden");
+
+            const lblTitle = document.getElementById("lbl-surface-status");
+            const lblDesc = document.getElementById("lbl-surface-desc");
+
+            if (surface === "window" || surface === "browser") {
+              lblTitle.innerText = `You selected a ${surface === "browser" ? "Browser Tab" : "Single Window"}`;
+              lblDesc.innerText = "Assessment policy requires sharing your Entire Screen / Full Display. Please click 'Stop Screen Sharing Test' and reselect 'Entire Screen', or confirm if this was your only option.";
+            } else {
+              lblTitle.innerText = "Screen Sharing Active — Please Confirm Full Screen";
+              lblDesc.innerText = "Web browsers do not universally expose the selected display type. Please inspect the preview above and confirm you selected your entire display.";
+            }
+          }
+
+          updateReadinessProgress();
+          evaluateLaunchConditions();
+        };
+
+      } catch (err) {
+        SYSTEM_STATE.screenReady = false;
+        stopScreenShareTest();
+
+        badge.className = "px-2.5 py-1 rounded text-xs font-bold bg-slate-100 text-slate-600";
+        badge.innerText = "Not Tested";
+        errBox.classList.remove("hidden");
+
+        if (err.name === "NotAllowedError") {
+          const isEmbeddedIframe = window.self !== window.top;
+          const msgLower = String(err.message || "").toLowerCase();
+          if (isEmbeddedIframe && (msgLower.includes("policy") || msgLower.includes("disallowed") || msgLower.includes("permission"))) {
+            errBox.className = "p-3 bg-amber-50 border border-amber-200 text-amber-900 rounded-lg text-xs leading-relaxed space-y-2";
+            errBox.innerHTML = `
+              <p><strong>Embedded Preview Restriction:</strong> Your browser blocked screen capture inside this embedded frame due to <code>display-capture</code> permissions policy.</p>
+              <div class="flex flex-wrap gap-2 pt-1">
+                <button type="button" onclick="acknowledgeIframeScreenPolicy()" class="px-3 py-1.5 bg-amber-700 hover:bg-amber-800 text-white font-semibold rounded-lg text-[11px] transition">
+                  Proceed with Webcam Proctoring Only
+                </button>
+              </div>
+            `;
+          } else {
+            errBox.innerHTML = "<strong>Screen Sharing Not Selected:</strong> You canceled the screen-sharing prompt or denied permission. Click 'Test Full-Screen Sharing' to retry.";
+          }
+        } else if (err.name === "NotSupportedError") {
+          errBox.innerHTML = "<strong>API Unsupported:</strong> Your browser does not support screen-capture APIs. Please switch to Google Chrome or Microsoft Edge.";
+        } else {
+          errBox.innerHTML = `<strong>Screen Sharing Error:</strong> ${err.message || err.name}`;
+        }
+
+        updateReadinessProgress();
+        evaluateLaunchConditions();
+      }
+    }
+
+    function acknowledgeIframeScreenPolicy() {
+      const badge = document.getElementById("status-screen-badge");
+      const errBox = document.getElementById("msg-screen-error");
+      SYSTEM_STATE.screenReady = true;
+      SYSTEM_STATE.screenSurfaceType = "iframe_policy_restricted";
+      SYSTEM_STATE.screenUserConfirmed = false;
+      badge.className = "px-2.5 py-1 rounded text-xs font-bold bg-amber-100 text-amber-800";
+      badge.innerText = "Webcam-Only Mode";
+      errBox.className = "p-3 bg-amber-50 border border-amber-200 text-amber-900 rounded-lg text-xs leading-relaxed";
+      errBox.innerHTML = "<strong>Webcam-Only Fallback Active:</strong> Screen sharing unavailable inside embedded frame; webcam CV proctoring remains strictly required.";
+      updateReadinessProgress();
+      evaluateLaunchConditions();
+    }
+
+    function togglePrivacyNote() {
+      const note = document.getElementById("privacy-policy-note");
+      if (note) note.classList.toggle("hidden");
+    }
+
+    function handleSurfaceManualConfirmation() {
+      const chkConfirm = document.getElementById("chk-confirm-fullscreen");
+      const badge = document.getElementById("status-screen-badge");
+
+      if (chkConfirm && chkConfirm.checked && SYSTEM_STATE.activeScreenStream) {
+        SYSTEM_STATE.screenUserConfirmed = true;
+        SYSTEM_STATE.screenReady = true;
+        badge.className = "px-2.5 py-1 rounded text-xs font-bold bg-emerald-100 text-emerald-800";
+        badge.innerText = "Full Screen Confirmed";
+      } else {
+        SYSTEM_STATE.screenUserConfirmed = false;
+        SYSTEM_STATE.screenReady = false;
+        badge.className = "px-2.5 py-1 rounded text-xs font-bold bg-amber-100 text-amber-800";
+        badge.innerText = "Confirm Full Screen";
+      }
+
+      updateReadinessProgress();
+      evaluateLaunchConditions();
+    }
+
+    function stopScreenShareTest() {
+      if (SYSTEM_STATE.activeScreenStream) {
+        SYSTEM_STATE.activeScreenStream.getTracks().forEach(track => track.stop());
+        SYSTEM_STATE.activeScreenStream = null;
+      }
+
+      const videoEl = document.getElementById("video-screen-preview");
+      const placeholder = document.getElementById("placeholder-screen");
+      const liveBadge = document.getElementById("badge-screen-live");
+      const btnStart = document.getElementById("btn-test-screen");
+      const btnStop = document.getElementById("btn-stop-screen");
+      const badge = document.getElementById("status-screen-badge");
+      const confirmBox = document.getElementById("box-screen-surface-confirm");
+
+      if (videoEl) videoEl.srcObject = null;
+      if (videoEl) videoEl.classList.add("hidden");
+      if (placeholder) placeholder.classList.remove("hidden");
+      if (liveBadge) liveBadge.classList.add("hidden");
+      if (confirmBox) confirmBox.classList.add("hidden");
+
+      if (btnStart) btnStart.classList.remove("hidden");
+      if (btnStop) btnStop.classList.add("hidden");
+
+      SYSTEM_STATE.screenReady = false;
+      SYSTEM_STATE.screenUserConfirmed = false;
+      SYSTEM_STATE.screenSurfaceType = "unknown";
+
+      if (badge) {
+        badge.className = "px-2.5 py-1 rounded text-xs font-bold bg-slate-100 text-slate-600";
+        badge.innerText = "Not Tested";
+      }
+
+      updateReadinessProgress();
+      evaluateLaunchConditions();
+    }
+
+    // ====================================================================
+    // 4. READINESS PROGRESS & LAUNCH GATE
+    // ====================================================================
+    function updateReadinessProgress() {
+      const requiredChecks = [
+        SYSTEM_STATE.browserReady,
+        SYSTEM_STATE.webcamReady,
+        SYSTEM_STATE.screenReady
+      ];
+      const passedCount = requiredChecks.filter(Boolean).length;
+      const totalRequired = requiredChecks.length;
+
+      const badge = document.getElementById("readiness-progress-badge");
+      badge.innerText = `${passedCount} of ${totalRequired} required checks passed`;
+
+      if (passedCount === totalRequired) {
+        badge.className = "px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-800 font-mono";
+      } else {
+        badge.className = "px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-200 text-slate-700 font-mono";
+      }
+    }
+
+    function evaluateLaunchConditions() {
+      const allConsentChecked = CONSENT_CONFIG.consentCheckboxes.every(id => {
+        const el = document.getElementById(id);
+        return el && el.checked;
+      });
+
+      const hardwareReady = SYSTEM_STATE.browserReady && SYSTEM_STATE.webcamReady && SYSTEM_STATE.screenReady;
+      const canStart = allConsentChecked && hardwareReady;
+
+      const startBtn = document.getElementById("btn-start-assessment");
+      const validationMsg = document.getElementById("consent-validation-msg");
+
+      if (canStart) {
+        startBtn.disabled = false;
+        startBtn.classList.remove("bg-slate-300", "cursor-not-allowed");
+        startBtn.classList.add("bg-indigo-600", "hover:bg-indigo-700", "cursor-pointer");
+        validationMsg.classList.add("hidden");
+      } else {
+        startBtn.disabled = true;
+        startBtn.classList.add("bg-slate-300", "cursor-not-allowed");
+        startBtn.classList.remove("bg-indigo-600", "hover:bg-indigo-700", "cursor-pointer");
+      }
+
+      return canStart;
+    }
+
+    function handleStartAssessment() {
+      const allConsentChecked = CONSENT_CONFIG.consentCheckboxes.every(id => {
+        const el = document.getElementById(id);
+        return el && el.checked;
+      });
+
+      const validationMsg = document.getElementById("consent-validation-msg");
+      const incompleteChecks = [];
+
+      if (!SYSTEM_STATE.browserReady) incompleteChecks.push("Browser Compatibility Check");
+      if (!SYSTEM_STATE.webcamReady) incompleteChecks.push("Webcam Video Stream Test");
+      if (!SYSTEM_STATE.screenReady) incompleteChecks.push("Full-Screen Sharing Test");
+
+      if (incompleteChecks.length > 0) {
+        validationMsg.classList.remove("hidden");
+        validationMsg.innerHTML = `<strong>Incomplete System Readiness:</strong> Please complete all required device check(s): ${incompleteChecks.join(", ")}.`;
+        return;
+      }
+
+      if (!allConsentChecked) {
+        validationMsg.classList.remove("hidden");
+        validationMsg.innerHTML = "<strong>Incomplete Consent:</strong> Please check both required acknowledgment boxes below.";
+        return;
+      }
+
+      validationMsg.classList.add("hidden");
+      const queryData = getQueryParams();
+
+      const consentPayload = {
+        intern_name: queryData.intern_name,
+        intern_id: queryData.intern_id,
+        assessment_type: queryData.assessment_type,
+        session_id: queryData.session_id,
+        consent_version: CONSENT_CONFIG.version,
+        accepted_at: new Date().toISOString(),
+        device_verification: {
+          browser_supported: SYSTEM_STATE.browserReady,
+          webcam_verified: SYSTEM_STATE.webcamReady,
+          screen_sharing_verified: SYSTEM_STATE.screenReady,
+          screen_surface_detected: SYSTEM_STATE.screenSurfaceType,
+          screen_user_confirmed_fullscreen: SYSTEM_STATE.screenUserConfirmed
+        },
+        monitoring_consent_acknowledged: document.getElementById("chk-monitoring").checked,
+        rules_and_privacy_acknowledged: document.getElementById("chk-rules-privacy").checked,
+        mode: window.self !== window.top ? "portal_embedded" : "integrated_portal"
+      };
+
+      // Cleanly stop all test streams so official test portal can acquire devices without conflict
+      stopWebcamTest();
+      stopScreenShareTest();
+
+      if (typeof window.onConsentAccepted === "function") {
+        window.onConsentAccepted(consentPayload);
+        return;
+      }
+
+      if (window.parent && window.parent !== window) {
+        window.parent.postMessage({ type: "PROCTORED_CONSENT_ACCEPTED", payload: consentPayload }, "*");
+        return;
+      }
+
+      document.getElementById("json-consent-preview").textContent = JSON.stringify(consentPayload, null, 2);
+      document.getElementById("modal-success").classList.remove("hidden");
+    }
+
+    function handleCancelExit() {
+      stopWebcamTest();
+      stopScreenShareTest();
+
+      if (typeof window.onConsentCancelled === "function") {
+        window.onConsentCancelled();
+        return;
+      }
+
+      if (window.parent && window.parent !== window) {
+        window.parent.postMessage({ type: "PROCTORED_CONSENT_CANCELLED" }, "*");
+        return;
+      }
+
+      document.getElementById("modal-cancel-confirm").classList.remove("hidden");
+    }
+
+    function confirmCancelExit() {
+      document.getElementById("modal-cancel-confirm").classList.add("hidden");
+      document.body.innerHTML = `
+        <div class="min-h-screen flex items-center justify-center p-4">
+          <div class="max-w-md bg-white p-6 rounded-2xl border border-slate-200 text-center space-y-3 shadow-sm">
+            <div class="w-10 h-10 rounded-full bg-slate-100 text-slate-500 font-bold flex items-center justify-center mx-auto text-lg">&times;</div>
+            <h2 class="text-base font-bold text-slate-900">Assessment Exited</h2>
+            <p class="text-xs text-slate-500">You have exited the assessment verification. Return to the assessment portal when ready to begin.</p>
+          </div>
+        </div>
+      `;
+    }
+
+    function closeModalAndReset() {
+      document.getElementById("modal-success").classList.add("hidden");
+    }
+  </script>
+</body>
+</html>
